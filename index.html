@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cas Madame Jacquin — Sensibilisation à la prévoyance · TMK Performances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root {
+  --navy: #0d2b56;
+  --navy-soft: #1a3d6f;
+  --blue: #0f4c81;
+  --sky: #e8f1fc;
+  --gold: #c8a96b;
+  --gold-soft: #d9bf85;
+  --red: #b8232a;
+  --green: #2d8659;
+  --bg: #fafbfd;
+  --surface: #ffffff;
+  --ink: #0d2b56;
+  --ink-soft: #4a5a73;
+  --muted: #8a96a8;
+  --line: #dde4ec;
+  --line-strong: #b8c5d4;
+  --shadow: 0 1px 2px rgba(13,43,86,.06), 0 8px 28px rgba(13,43,86,.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: 'Nunito', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  background-image:
+    radial-gradient(circle at 5% 8%, rgba(13,43,86,.04) 0%, transparent 35%),
+    radial-gradient(circle at 95% 92%, rgba(200,169,107,.06) 0%, transparent 40%);
+  min-height: 100vh;
+  padding-top: 36px;
+}
+
+.fictif-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: var(--red);
+  color: white;
+  text-align: center;
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(184,35,42,.25);
+}
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 32px 96px;
+}
+
+.brand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.brand-bar .brand {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+.brand-bar .brand span { color: var(--gold); }
+.brand-bar .accent { width: 48px; height: 4px; background: var(--gold); }
+
+.title-block { margin-bottom: 48px; }
+.title-block .eyebrow {
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.title-block h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+.title-block h1 em { font-style: italic; font-weight: 400; color: var(--blue); }
+.title-block p.lede {
+  font-family: 'Nunito', sans-serif;
+  font-size: 17px;
+  color: var(--ink-soft);
+  max-width: 680px;
+  font-weight: 400;
+}
+
+.case-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 32px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.case-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 24px; bottom: 24px;
+  width: 3px;
+  background: var(--gold);
+}
+.case-card .case-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.case-card h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 28px;
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+.client-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 32px;
+  margin-top: 16px;
+}
+.client-item .label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.client-item .value {
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.instructions {
+  background: var(--sky);
+  border: 1px solid #c5dcef;
+  border-radius: 4px;
+  padding: 18px 22px;
+  margin-bottom: 32px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.instructions strong { color: var(--navy); }
+.instructions ul { margin-top: 8px; margin-left: 20px; }
+.instructions li { margin-bottom: 4px; }
+
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 36px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  display: none;
+  animation: slideIn .4s ease;
+}
+.q-card.visible { display: block; }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.q-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.q-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 56px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--gold);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.q-meta { flex: 1; }
+.q-meta .q-eyebrow {
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+.q-meta h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--navy);
+}
+.q-body { padding-top: 24px; }
+.q-prompt {
+  background: var(--sky);
+  border-left: 3px solid var(--navy);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  border-radius: 0 4px 4px 0;
+  font-size: 15px;
+  color: var(--ink);
+}
+.q-prompt strong { color: var(--navy); }
+.q-instruction {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+.textarea-wrap { position: relative; }
+textarea {
+  width: 100%;
+  min-height: 280px;
+  padding: 14px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  resize: vertical;
+  transition: border-color .2s, background .2s;
+}
+textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(200,169,107,.18);
+}
+.char-counter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+}
+.char-counter .count { font-weight: 600; }
+.char-counter .count.warn { color: #c87b00; }
+.char-counter .count.ok { color: var(--green); }
+.no-paste-notice {
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+}
+.no-paste-notice .icon { color: var(--red); margin-right: 4px; }
+
+.paste-alert {
+  background: #fff3f3;
+  border: 1px solid #f0c4c6;
+  color: var(--red);
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Nunito', sans-serif;
+  display: none;
+  animation: slideIn .3s ease;
+}
+.paste-alert.visible { display: block; }
+
+.length-warning {
+  background: #fff8e6;
+  border: 1px solid #ead68a;
+  color: #855c00;
+  padding: 14px 18px;
+  border-radius: 4px;
+  margin-top: 16px;
+  font-size: 13px;
+  font-family: 'Nunito', sans-serif;
+  display: none;
+  animation: slideIn .3s ease;
+}
+.length-warning.visible { display: block; }
+.length-warning strong { color: #6b4900; }
+.length-warning .actions { display: flex; gap: 10px; margin-top: 10px; }
+.length-warning button { padding: 6px 14px; font-size: 12px; font-weight: 700; }
+
+.nav-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  gap: 16px;
+}
+button {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 12px 24px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+button:hover:not(:disabled) {
+  border-color: var(--navy);
+  transform: translateY(-1px);
+}
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+button.primary {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+button.primary:hover:not(:disabled) {
+  background: var(--navy-soft);
+  border-color: var(--navy-soft);
+}
+button.accent {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+  font-weight: 800;
+}
+button.accent:hover:not(:disabled) {
+  background: var(--gold-soft);
+  border-color: var(--gold-soft);
+}
+button.disabled-look {
+  background: #ddd !important;
+  color: #888 !important;
+  border-color: #ccc !important;
+  cursor: not-allowed;
+}
+
+/* SUMMARY */
+.summary-card {
+  background: linear-gradient(135deg, #fdfcf6 0%, #fff8e6 100%);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 36px;
+  margin-top: 24px;
+  display: none;
+  box-shadow: var(--shadow);
+}
+.summary-card.visible { display: block; animation: slideIn .4s ease; }
+.summary-card h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+.summary-card p.summary-lede {
+  font-family: 'Nunito', sans-serif;
+  color: var(--ink-soft);
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+.summary-section {
+  margin-bottom: 16px;
+  padding: 20px;
+  background: white;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+.summary-section h4 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.summary-section .meta-line {
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.summary-section .meta-line .badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.summary-section .meta-line .badge.short { background: #fff3d6; color: #855c00; }
+.summary-section .meta-line .badge.ok { background: #ddf3e5; color: var(--green); }
+.summary-section .meta-line .badge.empty { background: #fee; color: var(--red); }
+.summary-section .answer {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-weight: 500;
+}
+.summary-section .answer.empty { color: var(--muted); font-style: italic; font-weight: 400; }
+.global-warning {
+  background: #fff8e6;
+  border: 1px solid #ead68a;
+  color: #6b4900;
+  padding: 14px 18px;
+  border-radius: 4px;
+  margin-bottom: 24px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  display: none;
+}
+.global-warning.visible { display: block; }
+.global-warning strong { color: #4a3300; }
+
+.actions-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.name-input { margin-bottom: 24px; }
+.name-input label {
+  display: block;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+.name-input input {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg);
+}
+.name-input input:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(200,169,107,.18);
+}
+.pdf-locked-notice {
+  background: #f3f7ff;
+  border: 1px solid #c5dcef;
+  color: var(--blue);
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-top: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  display: none;
+}
+.pdf-locked-notice.visible { display: block; }
+.pdf-locked-notice strong { color: var(--navy); }
+
+/* PROPOSITION */
+.proposition-card {
+  background: linear-gradient(135deg, #f5f9ff 0%, #ecf3fc 100%);
+  border: 1px solid var(--blue);
+  border-radius: 6px;
+  padding: 36px;
+  margin-top: 32px;
+  display: none;
+  box-shadow: var(--shadow);
+}
+.proposition-card.visible { display: block; animation: slideIn .4s ease; }
+.proposition-card .prop-eyebrow {
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.proposition-card h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+.proposition-card p.prop-lede {
+  font-family: 'Nunito', sans-serif;
+  color: var(--ink-soft);
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.compare-block {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 20px;
+}
+.compare-block.suggested {
+  border-color: var(--gold);
+  background: #fdf8ee;
+}
+.compare-block .compare-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+.compare-block.suggested .compare-label { color: var(--gold); }
+.compare-block .compare-content {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+.compare-block .compare-content.empty { color: var(--muted); font-style: italic; }
+.compare-block.suggested .compare-content { color: var(--navy); }
+.proposition-card .prop-footer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 740px) {
+  .compare-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .container { padding: 24px 20px 64px; }
+  .client-grid { grid-template-columns: 1fr; }
+  .q-card { padding: 24px 20px; }
+  .q-num { font-size: 44px; }
+  .q-meta h3 { font-size: 20px; }
+  .nav-row { flex-direction: column; gap: 12px; align-items: stretch; }
+  .nav-row button { width: 100%; }
+  .actions-row button { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="fictif-banner">⚠ Document fictif à usage pédagogique</div>
+
+<div class="container">
+
+  <div class="brand-bar">
+    <div class="accent"></div>
+    <div class="brand">TMK <span>Performances</span></div>
+  </div>
+
+  <div class="title-block">
+    <div class="eyebrow">CQP · Étude de cas pratique</div>
+    <h1>Madame Jacquin.<br><em>Quels arguments spécifiques ?</em></h1>
+    <p class="lede">Identifiez et formulez les arguments adaptés à la situation personnelle, familiale et professionnelle de Mme Jacquin. Une fois votre réponse rédigée et le PDF généré, une proposition de réponse vous sera proposée.</p>
+  </div>
+
+  <div class="case-card">
+    <div class="case-label">La cliente</div>
+    <h2>Madame Jacquin</h2>
+    <div class="client-grid">
+      <div class="client-item"><div class="label">Année de naissance</div><div class="value">1982 · 42 ans (en 2024)</div></div>
+      <div class="client-item"><div class="label">Situation familiale</div><div class="value">Union libre avec M. Deltour</div></div>
+      <div class="client-item"><div class="label">Enfant</div><div class="value">1 enfant de 10 ans</div></div>
+      <div class="client-item"><div class="label">Statut</div><div class="value">Salariée non cadre</div></div>
+      <div class="client-item"><div class="label">Profession</div><div class="value">Assistante commerciale · PME</div></div>
+      <div class="client-item"><div class="label">Revenu mensuel brut</div><div class="value">2 180 €</div></div>
+      <div class="client-item"><div class="label">Revenu mensuel net</div><div class="value">≈ 1 678,60 €</div></div>
+      <div class="client-item"><div class="label">Sensibilité prévoyance</div><div class="value">Réceptive aux explications</div></div>
+      <div class="client-item"><div class="label">Prise de conscience</div><div class="value">Récente · risques anticipés</div></div>
+      <div class="client-item"><div class="label">Intention</div><div class="value">Presque décidée à demander une étude</div></div>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <strong>Consigne.</strong> Prenez en note les éléments importants du cas, puis répondez à la question en tenant compte des spécificités de Mme Jacquin.
+    <ul>
+      <li><strong>Le copier-coller est désactivé</strong> : vous devez rédiger votre propre réponse.</li>
+      <li>Une réponse trop courte vous sera signalée pour vous inviter à approfondir.</li>
+      <li>Le PDF n'est <strong>généré qu'une seule fois</strong>. Vous pourrez ensuite refaire l'exercice mais sans regénérer un nouveau PDF.</li>
+      <li>Une proposition de réponse s'affichera après la génération du PDF.</li>
+    </ul>
+  </div>
+
+  <!-- QUESTION UNIQUE -->
+  <div class="q-card visible" data-q="1">
+    <div class="q-header">
+      <div class="q-num">01</div>
+      <div class="q-meta">
+        <div class="q-eyebrow">Argumentation personnalisée</div>
+        <h3>Quels arguments sont spécifiques à la situation de Madame Jacquin ?</h3>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="q-prompt">
+        <strong>Mise en situation.</strong> En tenant compte du profil de Mme Jacquin (concubinage, enfant de 10 ans, revenu modeste, salariée non cadre, cliente réceptive presque décidée), <strong>identifiez et formulez les arguments les plus pertinents</strong> à mettre en avant pour elle.
+      </div>
+      <p class="q-instruction">Rédigez votre réponse en pensant à la fois à sa <strong>situation familiale</strong>, à sa <strong>situation professionnelle et financière</strong> et à sa <strong>posture face à la prévoyance</strong>.</p>
+      <div class="textarea-wrap">
+        <textarea id="q1" data-min="500" placeholder="Ex. : « Plusieurs éléments du profil de Mme Jacquin orientent l'argumentation… »"></textarea>
+        <div class="paste-alert" id="paste1">⚠ Copier-coller désactivé. Merci de rédiger votre réponse vous-même.</div>
+        <div class="char-counter">
+          <span class="no-paste-notice"><span class="icon">⊘</span> Copier-coller désactivé</span>
+          <span><span class="count" id="count1">0</span> caractères</span>
+        </div>
+        <div class="length-warning" id="warn1">
+          <strong>Votre réponse semble courte.</strong> Pour bien argumenter, pensez à couvrir plusieurs angles spécifiques à Mme Jacquin :
+          <ul style="margin-top:8px;margin-left:20px;">
+            <li>Son <strong>concubinage</strong> (le concubin n'est pas protégé par le régime obligatoire en cas de décès — pas de pension de réversion, pas de rente)</li>
+            <li>Son <strong>enfant de 10 ans</strong> (besoin de protection éducation, longue durée jusqu'à l'autonomie)</li>
+            <li>Son <strong>revenu modeste</strong> (les IJ Sécu seraient déjà très réduites, peu de marge financière)</li>
+            <li>Son <strong>statut non cadre</strong> et l'absence probable d'un contrat collectif renforcé</li>
+            <li>Sa <strong>posture favorable</strong> (presque décidée — argument d'évidence et d'urgence)</li>
+          </ul>
+          <div class="actions">
+            <button onclick="forceNext(1)">Passer quand même</button>
+            <button class="primary" onclick="dismissWarn(1)">Compléter ma réponse</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="accent" onclick="tryNext(1)">Voir ma synthèse →</button>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-card" id="summary">
+    <h3>Votre synthèse est prête</h3>
+    <p class="summary-lede">Relisez votre réponse, puis téléchargez le PDF à déposer sur la plateforme. La proposition de réponse s'affichera après le téléchargement.</p>
+
+    <div class="global-warning" id="globalWarning">
+      <strong>Attention.</strong> <span id="globalWarningText"></span>
+    </div>
+
+    <div class="name-input">
+      <label for="trainee">Votre nom (apparaîtra sur le PDF, facultatif)</label>
+      <input type="text" id="trainee" placeholder="Prénom Nom">
+    </div>
+
+    <div class="summary-section">
+      <h4>Arguments spécifiques à Mme Jacquin</h4>
+      <div class="meta-line" id="meta1"></div>
+      <div class="answer" id="s1"></div>
+    </div>
+
+    <div class="actions-row">
+      <button class="accent" id="pdfBtn" onclick="downloadPDF()">↓ Télécharger le PDF</button>
+      <button onclick="goPrev(2)">← Modifier ma réponse</button>
+      <button onclick="resetAll()">↻ Refaire l'exercice</button>
+    </div>
+    <div class="pdf-locked-notice" id="pdfLockedNotice">
+      <strong>PDF déjà téléchargé.</strong> Vous pouvez encore vous entraîner en refaisant l'exercice, mais un nouveau PDF ne pourra plus être généré pour cette session.
+    </div>
+  </div>
+
+  <!-- PROPOSITION DE RÉPONSE -->
+  <div class="proposition-card" id="proposition">
+    <div class="prop-eyebrow">Proposition de réponse</div>
+    <h3>Comparez votre réponse à la proposition</h3>
+    <p class="prop-lede">Voici une proposition de formulation. Elle n'est pas la seule possible — votre formulation peut être tout aussi pertinente. L'objectif est de vous donner des repères pour enrichir votre argumentation.</p>
+
+    <div class="compare-grid">
+      <div class="compare-block">
+        <div class="compare-label">Votre réponse</div>
+        <div class="compare-content" id="propYours"></div>
+      </div>
+      <div class="compare-block suggested">
+        <div class="compare-label">Proposition</div>
+        <div class="compare-content" id="propSuggested">Plusieurs éléments de la situation de Madame Jacquin orientent une argumentation spécifique.
+
+• Son concubinage avec Monsieur Deltour : en union libre, le concubin n'est pas protégé par le régime obligatoire — il n'y a ni pension de réversion ni rente prévue en cas de décès. C'est un angle majeur de sensibilisation pour protéger la cellule familiale.
+
+• Son enfant de 10 ans : la protection devra couvrir une longue durée, jusqu'à l'autonomie de l'enfant. L'argument du maintien du niveau de vie et de la poursuite des études en cas de décès ou d'invalidité est central.
+
+• Son revenu modeste (1 678,60 € net / 2 180 € brut) : en cas d'arrêt de travail, les indemnités de la Sécurité sociale (50 % du brut) ne couvriront qu'environ 1 090 € — la marge financière est très réduite, l'écart avec ses charges courantes sera difficile à supporter.
+
+• Son statut de salariée non cadre dans une PME : la couverture collective est souvent limitée, voire inexistante. Le contrat individuel prend tout son sens.
+
+• Sa posture favorable : Madame Jacquin est réceptive, a pris conscience récemment de l'enjeu et est presque décidée. Il faut s'appuyer sur cette dynamique en proposant rapidement une étude personnalisée pour concrétiser sa décision.</div>
+      </div>
+    </div>
+
+    <div class="prop-footer">
+      <button onclick="resetAll()">↻ Refaire l'exercice</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let pdfGenerated = false;
+let warnDismissed = false;
+
+function showQ(n) {
+  document.querySelectorAll('.q-card').forEach(c => c.classList.remove('visible'));
+  document.getElementById('summary').classList.remove('visible');
+  document.getElementById('proposition').classList.remove('visible');
+  if (n === 1) {
+    document.querySelector('.q-card[data-q="1"]').classList.add('visible');
+  } else {
+    showSummary();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goPrev(from) {
+  document.getElementById('warn1').classList.remove('visible');
+  showQ(from - 1);
+}
+
+function tryNext(from) {
+  const ta = document.getElementById('q1');
+  const min = parseInt(ta.dataset.min, 10);
+  const len = ta.value.trim().length;
+  const warnEl = document.getElementById('warn1');
+  if (len < min && !warnDismissed) {
+    warnEl.classList.add('visible');
+    warnEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  warnEl.classList.remove('visible');
+  showQ(from + 1);
+}
+
+function forceNext(from) {
+  warnDismissed = true;
+  document.getElementById('warn1').classList.remove('visible');
+  showQ(from + 1);
+}
+
+function dismissWarn() {
+  document.getElementById('warn1').classList.remove('visible');
+  document.getElementById('q1').focus();
+}
+
+// Setup textarea
+(function setupTextarea() {
+  const ta = document.getElementById('q1');
+  const counter = document.getElementById('count1');
+  const pasteAlert = document.getElementById('paste1');
+  const min = parseInt(ta.dataset.min, 10);
+  ta.addEventListener('paste', e => {
+    e.preventDefault();
+    pasteAlert.classList.add('visible');
+    setTimeout(() => pasteAlert.classList.remove('visible'), 3500);
+  });
+  ta.addEventListener('drop', e => {
+    e.preventDefault();
+    pasteAlert.classList.add('visible');
+    setTimeout(() => pasteAlert.classList.remove('visible'), 3500);
+  });
+  ta.addEventListener('input', () => {
+    const len = ta.value.trim().length;
+    counter.textContent = len;
+    counter.className = 'count';
+    if (len === 0) counter.className = 'count';
+    else if (len < min) counter.classList.add('warn');
+    else counter.classList.add('ok');
+    if (len >= min) {
+      document.getElementById('warn1').classList.remove('visible');
+    }
+  });
+})();
+
+function getQualityInfo() {
+  const ta = document.getElementById('q1');
+  const min = parseInt(ta.dataset.min, 10);
+  const len = ta.value.trim().length;
+  if (len === 0) return { class: 'empty', label: 'Non renseignée', short: false, empty: true };
+  if (len < min) return { class: 'short', label: 'Réponse courte · à approfondir', short: true, empty: false };
+  return { class: 'ok', label: 'Réponse complète', short: false, empty: false };
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+}
+
+function showSummary() {
+  const ta = document.getElementById('q1');
+  const val = ta.value.trim();
+  const target = document.getElementById('s1');
+  const meta = document.getElementById('meta1');
+  const info = getQualityInfo();
+
+  if (val) { target.textContent = val; target.classList.remove('empty'); }
+  else { target.textContent = '— (non renseigné)'; target.classList.add('empty'); }
+
+  meta.innerHTML = `<span class="badge ${info.class}">${info.label}</span> · ${val.length} caractères`;
+
+  const gw = document.getElementById('globalWarning');
+  const gwt = document.getElementById('globalWarningText');
+  if (info.empty) {
+    gwt.textContent = 'Réponse non renseignée. Vous pouvez encore retourner la compléter avant de générer le PDF.';
+    gw.classList.add('visible');
+  } else if (info.short) {
+    gwt.textContent = 'Réponse courte. Vous pouvez encore retourner l\'approfondir avant de générer le PDF.';
+    gw.classList.add('visible');
+  } else {
+    gw.classList.remove('visible');
+  }
+
+  document.getElementById('summary').classList.add('visible');
+  refreshPdfBtn();
+}
+
+function refreshPdfBtn() {
+  const btn = document.getElementById('pdfBtn');
+  const notice = document.getElementById('pdfLockedNotice');
+  if (pdfGenerated) {
+    btn.classList.add('disabled-look');
+    btn.disabled = true;
+    btn.textContent = '✓ PDF déjà téléchargé';
+    notice.classList.add('visible');
+  } else {
+    btn.classList.remove('disabled-look');
+    btn.disabled = false;
+    btn.textContent = '↓ Télécharger le PDF';
+    notice.classList.remove('visible');
+  }
+}
+
+function resetAll() {
+  if (!confirm('Effacer votre réponse et recommencer ?\n\nNote : si le PDF a déjà été téléchargé, vous pourrez refaire l\'exercice mais ne pourrez plus regénérer un nouveau PDF.')) return;
+  document.getElementById('q1').value = '';
+  document.getElementById('count1').textContent = '0';
+  document.getElementById('count1').className = 'count';
+  warnDismissed = false;
+  const trainee = document.getElementById('trainee');
+  if (trainee) trainee.value = '';
+  showQ(1);
+}
+
+function showProposition() {
+  const val = document.getElementById('q1').value.trim();
+  const yours = document.getElementById('propYours');
+  if (val) {
+    yours.textContent = val;
+    yours.classList.remove('empty');
+  } else {
+    yours.textContent = '— (non renseignée)';
+    yours.classList.add('empty');
+  }
+  document.getElementById('proposition').classList.add('visible');
+  setTimeout(() => {
+    document.getElementById('proposition').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function downloadPDF() {
+  if (pdfGenerated) return;
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const pageW = doc.internal.pageSize.getWidth();
+  const pageH = doc.internal.pageSize.getHeight();
+  const margin = 18;
+  const contentW = pageW - margin * 2;
+  let y = margin + 6;
+
+  const C = {
+    navy: [13, 43, 86],
+    blue: [15, 76, 129],
+    gold: [200, 169, 107],
+    sky: [232, 241, 252],
+    red: [184, 35, 42],
+    ink: [13, 43, 86],
+    inkSoft: [74, 90, 115],
+    muted: [138, 150, 168],
+    line: [221, 228, 236]
+  };
+
+  const trainee = (document.getElementById('trainee').value || '').trim();
+
+  function drawFictifBanner() {
+    doc.setFillColor(...C.red);
+    doc.rect(0, 0, pageW, 6, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7);
+    doc.setTextColor(255, 255, 255);
+    doc.text('DOCUMENT FICTIF À USAGE PÉDAGOGIQUE', pageW / 2, 4.2, { align: 'center' });
+  }
+
+  function ensureSpace(needed) {
+    if (y + needed > pageH - 18) {
+      doc.addPage();
+      drawFictifBanner();
+      y = margin + 6;
+      drawHeader(false);
+    }
+  }
+
+  function drawHeader(first) {
+    if (first) {
+      doc.setFillColor(...C.gold);
+      doc.rect(margin, y, 18, 1.5, 'F');
+      y += 6;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(...C.navy);
+      doc.text('TMK PERFORMANCES', margin, y);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(...C.muted);
+      doc.text('  ·  CQP · SENSIBILISATION À LA PRÉVOYANCE', margin + 38, y);
+      y += 12;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(22);
+      doc.setTextColor(...C.navy);
+      doc.text('Cas Madame Jacquin', margin, y);
+      y += 7;
+
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(14);
+      doc.setTextColor(...C.blue);
+      doc.text('Synthèse de votre travail', margin, y);
+      y += 4;
+
+      doc.setDrawColor(...C.line);
+      doc.setLineWidth(0.3);
+      doc.line(margin, y, pageW - margin, y);
+      y += 6;
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(...C.muted);
+      const dateStr = new Date().toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
+      let info = 'Date : ' + dateStr;
+      if (trainee) info += '   ·   Stagiaire : ' + trainee;
+      doc.text(info, margin, y);
+      y += 8;
+    } else {
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(...C.muted);
+      let h = 'TMK Performances · Cas Madame Jacquin · Synthèse';
+      if (trainee) h += ' · ' + trainee;
+      doc.text(h, margin, y);
+      y += 8;
+    }
+  }
+
+  function drawClientCard() {
+    ensureSpace(64);
+    doc.setFillColor(...C.sky);
+    doc.rect(margin, y, contentW, 60, 'F');
+    doc.setFillColor(...C.gold);
+    doc.rect(margin, y, 1.2, 60, 'F');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8);
+    doc.setTextColor(...C.gold);
+    doc.text('LA CLIENTE', margin + 5, y + 6);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(13);
+    doc.setTextColor(...C.navy);
+    doc.text('Madame Jacquin', margin + 5, y + 12);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    const lines = [
+      ['Année naissance :', '1982 · 42 ans (2024)', 'Situation :', 'Union libre avec M. Deltour'],
+      ['Enfant :', '1 enfant de 10 ans', 'Statut :', 'Salariée non cadre'],
+      ['Profession :', 'Assistante commerciale (PME)', 'Revenu brut :', '2 180 € / mois'],
+      ['Revenu net :', '≈ 1 678,60 € / mois', 'Sensibilité :', 'Réceptive'],
+      ['Prise de conscience :', 'Récente', 'Intention :', 'Presque décidée']
+    ];
+    let ly = y + 19;
+    lines.forEach(row => {
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(...C.muted);
+      doc.text(row[0], margin + 5, ly);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(...C.navy);
+      doc.text(row[1], margin + 5 + 32, ly);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(...C.muted);
+      doc.text(row[2], margin + 100, ly);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(...C.navy);
+      doc.text(row[3], margin + 100 + 24, ly);
+
+      ly += 7;
+    });
+
+    y += 66;
+  }
+
+  function drawSection(num, eyebrow, title, answer) {
+    ensureSpace(28);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(20);
+    doc.setTextColor(...C.gold);
+    doc.text(String(num).padStart(2, '0'), margin, y + 6);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7);
+    doc.setTextColor(...C.muted);
+    doc.text(eyebrow.toUpperCase(), margin + 14, y + 1);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(12);
+    doc.setTextColor(...C.navy);
+    const titleLines = doc.splitTextToSize(title, contentW - 14);
+    doc.text(titleLines, margin + 14, y + 6);
+
+    y += 6 + titleLines.length * 5;
+
+    const info = getQualityInfo();
+    if (!info.empty) {
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      let badgeColor = info.short ? [133, 92, 0] : [45, 134, 89];
+      doc.setTextColor(...badgeColor);
+      const ta = document.getElementById('q' + num);
+      doc.text(`[ ${info.label} · ${ta.value.trim().length} caractères ]`, margin + 14, y);
+      y += 5;
+    }
+
+    doc.setDrawColor(...C.line);
+    doc.setLineWidth(0.2);
+    doc.line(margin, y, pageW - margin, y);
+    y += 5;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(...C.inkSoft);
+    const text = answer && answer.trim() ? answer.trim() : '— (non renseigné)';
+    const wrapped = doc.splitTextToSize(text, contentW);
+    wrapped.forEach(line => {
+      ensureSpace(5);
+      doc.text(line, margin, y);
+      y += 5;
+    });
+    y += 8;
+  }
+
+  drawFictifBanner();
+  drawHeader(true);
+  drawClientCard();
+
+  drawSection(1, 'Argumentation personnalisée', 'Arguments spécifiques à la situation de Madame Jacquin', document.getElementById('q1').value);
+
+  const pageCount = doc.internal.getNumberOfPages();
+  for (let i = 1; i <= pageCount; i++) {
+    doc.setPage(i);
+    doc.saveGraphicsState && doc.saveGraphicsState();
+    if (doc.GState) doc.setGState(new doc.GState({ opacity: 0.06 }));
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(70);
+    doc.setTextColor(...C.red);
+    doc.text('FICTIF', pageW / 2, pageH / 2, { align: 'center', angle: 30 });
+    if (doc.GState) doc.setGState(new doc.GState({ opacity: 1 }));
+    doc.restoreGraphicsState && doc.restoreGraphicsState();
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(...C.muted);
+    doc.text(`${i} / ${pageCount}`, pageW - margin, pageH - 8, { align: 'right' });
+    doc.text('TMK Performances · Cas Madame Jacquin · Document fictif à usage pédagogique', margin, pageH - 8);
+  }
+
+  const filename = trainee
+    ? `Synthese_Cas_Jacquin_${trainee.replace(/\s+/g, '_')}.pdf`
+    : 'Synthese_Cas_Mme_Jacquin.pdf';
+  doc.save(filename);
+
+  pdfGenerated = true;
+  refreshPdfBtn();
+  setTimeout(() => showProposition(), 600);
+}
+</script>
+
+</body>
+</html>
